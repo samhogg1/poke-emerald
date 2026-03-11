@@ -638,3 +638,6 @@ gSpecials::
 	def_special UpdateTrainerCardPhotoIcons
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
+	def_special GetSelectedMonLevel
+    def_special GetCurrentLevelCap
+    def_special InfiniteCandy_Use

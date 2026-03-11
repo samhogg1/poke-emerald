@@ -9,6 +9,8 @@
 #include "battle_pyramid.h"
 #include "battle_pyramid_bag.h"
 #include "bg.h"
+#include "constants/moves.h"
+#include "constants/pokemon.h"
 #include "contest.h"
 #include "data.h"
 #include "decompress.h"
@@ -28,6 +30,7 @@
 #include "fldeff_misc.h"
 #include "follower_npc.h"
 #include "frontier_util.h"
+#include "global.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "international_string_util.h"
@@ -8342,4 +8345,63 @@ static void Task_FirstBattleEnterParty_WaitFadeNormal(u8 taskId)
             DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
         gTasks[taskId].func = Task_HandleChooseMonInput;
     }
+}
+
+u8 GetSelectedMonLevel(void)
+{
+    u8 monId = gSpecialVar_0x8005;
+    return GetMonData(&gPlayerParty[monId], MON_DATA_LEVEL);
+}
+
+void ItemUseCB_Infinite_Candy(u8 taskId, TaskFunc task)
+{
+    struct Pokemon *mon = &gPlayerParty[gPartyMenu.slotId];
+    struct PartyMenuInternal *ptr = sPartyMenuInternal;
+    s16 *arrayPtr = ptr->data;
+    u16 *itemPtr = &gSpecialVar_ItemId;
+    bool8 cannotUseEffect;
+    u8 holdEffectParam = GetItemHoldEffectParam(*itemPtr);
+
+    sInitialLevel = GetMonData(mon, MON_DATA_LEVEL);
+    if (!(B_RARE_CANDY_CAP && sInitialLevel >= GetCurrentLevelCap()))
+    {
+        BufferMonStatsToTaskData(mon, arrayPtr);
+        cannotUseEffect = ExecuteTableBasedItemEffect(mon, *itemPtr, gPartyMenu.slotId, 0);
+        BufferMonStatsToTaskData(mon, &ptr->data[NUM_STATS]);
+    }
+    else
+    {
+        cannotUseEffect = TRUE;
+    }
+    PlaySE(SE_SELECT);
+    if (cannotUseEffect)
+    {
+        // ...
+        gPartyMenuUseExitCallback = FALSE;
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);  // ← C'est ici !
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+    }
+    else
+    {
+        // ...
+    }
+}
+
+void InfiniteCandy_Use(void)
+{
+    u8 monId = gSpecialVar_0x8005;
+    struct Pokemon *mon = &gPlayerParty[monId];
+    
+    if (GetMonData(mon, MON_DATA_SANITY_IS_EGG))
+        return;
+        
+    // Monte le Pokémon au niveau 50 pour test
+    u8 newLevel = 50;
+    SetMonData(mon, MON_DATA_LEVEL, &newLevel);
+    CalculateMonStats(mon);
+    
+    GetMonNickname(mon, gStringVar1);
+    ConvertIntToDecimalStringN(gStringVar2, newLevel, STR_CONV_MODE_RIGHT_ALIGN, 3);
+    StringExpandPlaceholders(gStringVar4, gText_PkmnElevatedToLvVar2);
 }

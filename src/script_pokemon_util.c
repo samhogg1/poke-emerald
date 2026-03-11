@@ -32,20 +32,9 @@
 
 static void CB2_ReturnFromChooseHalfParty(void);
 static void CB2_ReturnFromChooseBattleFrontierParty(void);
-static void HealPlayerBoxes(void);
+static void __attribute__((used)) HealPlayerBoxes(void);
 
-void HealPlayerParty(void)
-{
-    u32 i;
-    for (i = 0; i < gPlayerPartyCount; i++)
-        HealPokemon(&gPlayerParty[i]);
-    if (OW_PC_HEAL >= GEN_8)
-        HealPlayerBoxes();
 
-    // Recharge Tera Orb, if possible.
-    if (B_FLAG_TERA_ORB_CHARGED != 0 && CheckBagHasItem(ITEM_TERA_ORB, 1))
-        FlagSet(B_FLAG_TERA_ORB_CHARGED);
-}
 
 static void HealPlayerBoxes(void)
 {

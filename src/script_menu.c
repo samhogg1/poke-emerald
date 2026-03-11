@@ -1307,3 +1307,5 @@ u16 GetSelectedSeagallopDestination(void)
     }
     return SEAGALLOP_VERMILION_CITY;
 }
+
+extern const u8 EventScript_LButtonMenu[];

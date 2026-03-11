@@ -1681,6 +1681,97 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	releaseall
 	end
 
+EventScript_LButtonMenu::
+    lockall
+    multichoice 0, 0, MULTI_L_MENU, FALSE
+    copyvar VAR_0x8004, VAR_RESULT
+    compare VAR_0x8004, 0
+    goto_if_eq Script_PortablePC      @ Option 0: PC
+    compare VAR_0x8004, 1
+    goto_if_eq Script_InfiniteRepel    @ Option 1: Infinite Repel
+    compare VAR_0x8004, 2
+    goto_if_eq Script_LMenu_Vial       @ Option 2: Heal
+    compare VAR_0x8004, 3
+    goto_if_eq Script_ExitMenu         @ Option 3: Exit
+    releaseall
+    end
+
+Script_PortablePC::
+    callnative ShowPokemonStorageSystemPC
+    releaseall
+    end
+
+Script_InfiniteRepel::
+    compare VAR_REPEL_STEP_COUNT, 0
+    goto_if_eq Script_RepelOn
+    goto Script_RepelOff
+
+Script_RepelOn::
+    setvar VAR_REPEL_STEP_COUNT, 9999
+    msgbox Text_RepelOn, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Script_RepelOff::
+    setvar VAR_REPEL_STEP_COUNT, 0
+    msgbox Text_RepelOff, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Script_LMenu_Vial::
+    special HealPlayerParty
+    msgbox Text_PokeVialHeal, MSGBOX_DEFAULT
+    releaseall
+    end
+
+Script_ExitMenu::
+    releaseall
+    end
+
+Text_RepelOn:
+    .string "Infinite Repel enabled!$"
+
+Text_RepelOff:
+    .string "Infinite Repel disabled!$"
+
+Text_PokeVialHeal:
+    .string "Your Pokémon were fully healed!$"
+
+ItemEffect_InfiniteCandy::
+    lock
+    special ChoosePartyMon
+    waitstate
+    compare VAR_0x8004, PARTY_NOTHING_CHOSEN
+    goto_if_eq ItemEffect_InfiniteCandy_Cancel
+    copyvar VAR_0x8005, VAR_0x8004
+    
+    @ Force le niveau du Pokémon à 50
+    specialvar VAR_RESULT, GetSelectedMonLevel
+    copyvar VAR_0x8006, VAR_RESULT
+    buffernumberstring STR_VAR_1, VAR_0x8006
+    msgbox Text_DebugLevel, MSGBOX_DEFAULT
+    
+    release
+    end
+    
+Text_DebugLevel:
+    .string "Mon level: {STR_VAR_1}$"
+ItemEffect_InfiniteCandy_MaxLevel::
+	msgbox Text_MonAtMaxLevel, MSGBOX_DEFAULT
+	release
+	end
+
+ItemEffect_InfiniteCandy_Cancel::
+	release
+	end
+
+Text_InfiniteCandyUsed:
+	.string "{PLAYER} used INFINITE CANDY!\p"
+	.string "{STR_VAR_1} reached Lv. {STR_VAR_2}!$"
+
+Text_MonAtMaxLevel:
+	.string "{STR_VAR_1} is already at\n"
+	.string "the maximum level!$"
 
 	.include "data/scripts/pc_transfer.inc"
 	.include "data/scripts/questionnaire.inc"

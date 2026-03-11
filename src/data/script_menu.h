@@ -1099,6 +1099,20 @@ struct MultichoiceListStruct
     u8 count;
 };
 
+// Définissez d'abord les textes
+static const u8 sText_PC[] = _("PC");
+static const u8 sText_InfiniteRepel[] = _("INFINITE REPEL");
+static const u8 sText_Heal[] = _("HEAL");
+static const u8 sText_Exit[] = _("EXIT");
+
+// Puis le tableau d'options - SANS les index [0], [1], etc.
+static const struct MenuAction sLMenuOptions[] = 
+{
+    {COMPOUND_STRING("PC")},
+    {COMPOUND_STRING("INFINITE REPEL")},
+    {COMPOUND_STRING("HEAL")},
+    {COMPOUND_STRING("EXIT")},
+};
 static const struct MultichoiceListStruct sMultichoiceLists[] =
 {
     [MULTI_BRINEY_ON_DEWFORD]          = MULTICHOICE(MultichoiceList_BrineyOnDewford),
@@ -1260,6 +1274,7 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_HOF_VICTORIES_QUIT]                         = MULTICHOICE(sMultichoiceList_HOF_Victories_Quit),
     [MULTI_EGGS_VICTORIES_QUIT]                        = MULTICHOICE(sMultichoiceList_Eggs_Victories_Quit),
     [MULTI_HOF_EGGS_VICTORIES_QUIT]                    = MULTICHOICE(sMultichoiceList_HOF_Eggs_Victories_Quit),
+    [MULTI_L_MENU]                                     = MULTICHOICE(sLMenuOptions),
 };
 
 const u8 *const gStdStrings[] =

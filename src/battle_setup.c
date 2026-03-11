@@ -3,6 +3,7 @@
 #include "load_save.h"
 #include "battle_setup.h"
 #include "battle_tower.h"
+#include "script_pokemon_util.h"
 #include "battle_transition.h"
 #include "main.h"
 #include "task.h"

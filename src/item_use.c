@@ -80,6 +80,7 @@ static void SetDistanceOfClosestHiddenItem(u8, s16, s16);
 static void CB2_OpenPokeblockFromBag(void);
 static void ItemUseOnFieldCB_Honey(u8 taskId);
 static bool32 IsValidLocationForVsSeeker(void);
+extern const u8 ItemEffect_InfiniteCandy[];
 
 static const u8 sText_CantDismountBike[] = _("You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}");
 static const u8 sText_ItemFinderNearby[] = _("Huh?\nThe ITEMFINDER's responding!\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}");
@@ -860,6 +861,11 @@ void ItemUseOutOfBattle_Medicine(u8 taskId)
     SetUpItemUseCallback(taskId);
 }
 
+void ItemUseOutOfBattle_InfiniteCandy(u8 taskId)
+{
+    gItemUseCB = ItemUseCB_Infinite_Candy;  // Votre nouveau callback
+    SetUpItemUseCallback(taskId);
+}
 void ItemUseOutOfBattle_AbilityCapsule(u8 taskId)
 {
     gItemUseCB = ItemUseCB_AbilityCapsule;
@@ -1635,5 +1641,7 @@ void ItemUseOutOfBattle_TownMap(u8 taskId)
         gTasks[taskId].func = ItemUseOnFieldCB_TownMap;
     }
 }
+
+
 
 #undef tUsingRegisteredKeyItem

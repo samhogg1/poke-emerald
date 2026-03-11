@@ -5,6 +5,7 @@
 #include "constants/script_menu.h"
 #include "menu.h"
 
+
 // The default size the stack for dynamic multichoice is initialized to
 // If you try to push an element when the stack is full, it will be reallocated
 // With increasing capacity of MULTICHOICE_DYNAMIC_STACK_INC
@@ -46,5 +47,6 @@ int DisplayTextAndGetWidth(const u8 *str, int prevWidth);
 int ScriptMenu_AdjustLeftCoordFromWidth(int left, int width);
 bool16 ScriptMenu_CreatePCMultichoice(void);
 void ScriptMenu_DisplayPCStartupPrompt(void);
+
 
 #endif //GUARD_SCRIPT_MENU_H

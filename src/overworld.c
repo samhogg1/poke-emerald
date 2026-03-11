@@ -34,6 +34,7 @@
 #include "item_icon.h"
 #include "link.h"
 #include "link_rfu.h"
+#include "lmenu.h"
 #include "load_save.h"
 #include "main.h"
 #include "malloc.h"
@@ -110,6 +111,9 @@ struct CableClubPlayer
 
 extern const struct MapLayout *const gMapLayouts[];
 extern const struct MapHeader *const *const gMapGroups[];
+extern void OpenLMenu(void);
+extern void UpdateInfiniteRepel(void);
+void HealPlayerParty(void);
 
 static void Overworld_ResetStateAfterWhiteOut(void);
 static void CB2_ReturnToFieldLocal(void);
@@ -191,6 +195,8 @@ static bool8 MapLdr_Credits(void);
 static void CameraCB_CreditsPan(struct CameraObject *camera);
 static void Task_OvwldCredits_FadeOut(u8 taskId);
 static void Task_OvwldCredits_WaitFade(u8 taskId);
+static void TryOpenLMenu(void);
+extern const u8 EventScript_LButtonMenu[];
 
 static void *sUnusedOverworldCallback;
 static u8 sPlayerLinkStates[MAX_LINK_PLAYERS];
@@ -1790,6 +1796,11 @@ u8 UpdateSpritePaletteWithTime(u8 paletteNum)
 
 static void OverworldBasic(void)
 {
+    if (JOY_NEW(L_BUTTON))
+    {
+        TryOpenLMenu();
+    }
+    UpdateInfiniteRepel();
     ScriptContext_RunScript();
     RunTasks();
     AnimateSprites();
@@ -4038,5 +4049,13 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_LoadMap);
         DestroyTask(taskId);
+    }
+}
+
+static void TryOpenLMenu(void)
+{
+    if (JOY_NEW(L_BUTTON) && !ScriptContext_IsEnabled())
+    {
+        ScriptContext_SetupScript(EventScript_LButtonMenu);
     }
 }

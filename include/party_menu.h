@@ -108,6 +108,9 @@ void MoveDeleterForgetMove(void);
 void BufferMoveDeleterNicknameAndMove(void);
 void GetNumMovesSelectedMonHas(void);
 void MoveDeleterChooseMoveToForget(void);
+void ItemUseCB_Infinite_Candy(u8 taskId, TaskFunc task);
+u8 GetSelectedMonLevel(void);
+void InfiniteCandy_Use(void);
 
 bool32 SetUpFieldMove_Surf(void);
 bool32 SetUpFieldMove_Fly(void);

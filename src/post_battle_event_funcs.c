@@ -10,6 +10,9 @@
 #include "tv.h"
 #include "constants/heal_locations.h"
 
+
+void HealPlayerParty(void);
+
 int GameClear(void)
 {
     int i;

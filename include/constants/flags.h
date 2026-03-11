@@ -1221,6 +1221,7 @@
 #define FLAG_ITEM_MAGMA_HIDEOUT_4F_MAX_REVIVE                       0x490
 #define FLAG_ITEM_SAFARI_ZONE_NORTH_EAST_NUGGET                     0x491
 #define FLAG_ITEM_SAFARI_ZONE_SOUTH_EAST_BIG_PEARL                  0x492
+#define FLAG_INFINITE_REPEL                                         0x2F0
 
 #define FLAG_UNUSED_0x493                                           0x493 // Unused Flag
 #define FLAG_UNUSED_0x494                                           0x494 // Unused Flag
@@ -2154,6 +2155,7 @@
 #define FLAG_GOT_AMULET_COIN_FROM_OAKS_AIDE              0
 #define FLAG_NO_ROOM_FOR_JOYFUL_GAME_CORNER_MOON_STONE   0
 #define FLAG_OAKS_RATING_IS_VIA_PC                       0
+
 
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_POTION                            0
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_FOREST_ANTIDOTE                          0

@@ -5777,3 +5777,34 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+void HealPlayerParty(void)
+{
+    int i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gPlayerParty[i];
+
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
+        {
+            HealStatusConditions(mon, STATUS1_ANY, 0);
+            u16 maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+            SetMonData(mon, MON_DATA_HP, &maxHP);
+        }
+    }
+}
+
+void ToggleInfiniteRepel(void)
+{
+    if (VarGet(VAR_REPEL_STEP_COUNT) == 0)
+        VarSet(VAR_REPEL_STEP_COUNT, 9999);
+    else
+        VarSet(VAR_REPEL_STEP_COUNT, 0);
+}
+
+void OpenPokemonStorageSystem(void)
+{
+    ShowPokemonStorageSystemPC();
+}
+
